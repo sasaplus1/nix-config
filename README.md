@@ -12,9 +12,12 @@ my NixOS and Home Manager configurations
 ### vm-aarch64
 
 Boot the aarch64 [minimal ISO](https://nixos.org/download/#nixos-iso) and run
-these as root. This destroys every partition on `/dev/vda`.
+these. This destroys every partition on `/dev/vda`.
 
 ```sh
+sudo -i
+loadkeys jp106
+
 nix --experimental-features 'nix-command flakes' run \
   'git+https://github.com/sasaplus1/nix-config#disko-vm-aarch64' -- --yes-wipe-all-disks
 
@@ -31,10 +34,12 @@ Do not carry `--yes-wipe-all-disks` over to a host that has data worth keeping.
 ### macbook-pro-2013
 
 Boot the ISO built from `.#iso`, which carries the `broadcom_sta` driver the
-built-in Wi-Fi needs, and run these as root. This destroys every partition on
-the disk, macOS included.
+built-in Wi-Fi needs, and run these. This destroys every partition on the disk,
+macOS included.
 
 ```sh
+sudo -i
+
 lsblk -o NAME,SIZE,MODEL,TRAN
 
 nix --experimental-features 'nix-command flakes' run \
@@ -69,6 +74,9 @@ The hash is re-read on every activation, so a locked account is recoverable
 from the ISO.
 
 ```sh
+sudo -i
+loadkeys jp106
+
 nix --experimental-features 'nix-command flakes' run \
   'git+https://github.com/sasaplus1/nix-config#nixosConfigurations.vm-aarch64.config.system.build.mount'
 

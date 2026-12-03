@@ -26,28 +26,7 @@
   };
 
   outputs =
-    inputs@{ self, nixpkgs, nixpkgs-unstable, home-manager, disko, ... }:
-    let
-      allowUnfreePredicate = import ./lib/allow-unfree.nix nixpkgs.lib;
-
-      # NOTE: builtins.currentSystem と getEnv を使うので --impure が必要
-      mkHome =
-        machine:
-        let
-          system = builtins.currentSystem;
-          config = { inherit allowUnfreePredicate; };
-          pkgs = import nixpkgs { inherit system config; };
-          pkgs-unstable = import nixpkgs-unstable { inherit system config; };
-        in
-        home-manager.lib.homeManagerConfiguration {
-          inherit pkgs;
-
-          extraSpecialArgs = { inherit pkgs-unstable; };
-
-          modules = [ machine ];
-        };
-
-    in
+    inputs@{ self, nixpkgs, disko, ... }:
     {
       nixosConfigurations.vm-aarch64 =
         nixpkgs.lib.nixosSystem {
@@ -104,10 +83,5 @@
 
       packages.x86_64-linux.iso =
         self.nixosConfigurations.macbook-pro-2013-iso.config.system.build.isoImage;
-
-      homeConfigurations = {
-        work = mkHome ./home/machines/work.nix;
-        macbook-air = mkHome ./home/machines/macbook-air.nix;
-      };
     };
 }

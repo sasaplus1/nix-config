@@ -31,6 +31,13 @@
   # 内蔵キーボードは Apple の JIS 配列
   services.xserver.xkb.model = "apple";
 
+  # libinput は内蔵トラックパッド (bcm5974) に限り natural scroll を既定で有効にする
+  environment.etc."sway/config.d/touchpad.conf".text = ''
+    input type:touchpad {
+      natural_scroll disabled
+    }
+  '';
+
   networking.hostName = "macbook-pro-2013";
 
   system.stateVersion = "26.05";

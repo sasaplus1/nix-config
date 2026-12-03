@@ -48,9 +48,9 @@
 
   console.keyMap = "jp106";
 
+  # curl は NixOS が必ず入れるが、依存していることを明示しておく
   environment.systemPackages = with pkgs; [
     git
     curl
-    wget
   ];
 }

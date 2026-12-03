@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   imports = [
@@ -21,6 +21,15 @@
     enable = true;
     package = pkgs.swayfx;
   };
+
+  # Sway は services.xserver.xkb を読まない
+  # 既定の /etc/sway/config が config.d を include するので、そこへホストの値を流す
+  environment.etc."sway/config.d/keyboard.conf".text = with config.services.xserver.xkb; ''
+    input type:keyboard {
+      xkb_layout ${layout}
+      xkb_model ${model}
+    }
+  '';
 
   fonts.packages = with pkgs; [
     meslo-lg

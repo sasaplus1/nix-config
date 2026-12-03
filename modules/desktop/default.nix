@@ -15,9 +15,8 @@
     settings.Theme.CursorTheme = "Simp1e";
   };
 
-  services.displayManager.defaultSession = "hyprland";
+  services.displayManager.defaultSession = "sway";
 
-  programs.hyprland.enable = true;
   programs.sway.enable = true;
 
   fonts.packages = with pkgs; [

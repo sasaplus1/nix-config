@@ -17,7 +17,10 @@
 
   services.displayManager.defaultSession = "sway";
 
-  programs.sway.enable = true;
+  programs.sway = {
+    enable = true;
+    package = pkgs.swayfx;
+  };
 
   fonts.packages = with pkgs; [
     meslo-lg

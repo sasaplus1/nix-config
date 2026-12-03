@@ -1,5 +1,12 @@
 { config, pkgs, ... }:
 
+let
+  sddmTheme = {
+    flavor = "mocha";
+    accent = "mauve";
+    clockEnabled = true;
+  };
+in
 {
   imports = [
     ./input-method.nix
@@ -10,6 +17,7 @@
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
+    theme = "catppuccin-${sddmTheme.flavor}-${sddmTheme.accent}";
 
     # nixpkgs はテーマが breeze のときしかカーソルテーマを指定しない
     settings.Theme.CursorTheme = "Simp1e";
@@ -36,6 +44,7 @@
   ];
 
   environment.systemPackages = with pkgs; [
+    (catppuccin-sddm.override sddmTheme)
     conky
     ghostty
     firefox

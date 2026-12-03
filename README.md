@@ -66,7 +66,7 @@ changes.
 
 ### Password
 
-`modules/core/users.nix` reads the hash for `sasaplus1` from
+`modules/core/default.nix` reads the hash for `sasaplus1` from
 `/etc/passwords/sasaplus1`, which is not managed here. Write it once per
 machine. `root` has no password, so use `sudo`.
 

@@ -30,5 +30,6 @@
     ghostty
     firefox
     simp1e-cursors
+    waybar
   ];
 }

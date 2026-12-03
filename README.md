@@ -1,6 +1,6 @@
 # nix-config
 
-my NixOS and Home Manager configurations
+my NixOS configurations
 
 ## Hosts
 

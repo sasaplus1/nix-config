@@ -10,6 +10,9 @@
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
+
+    # nixpkgs はテーマが breeze のときしかカーソルテーマを指定しない
+    settings.Theme.CursorTheme = "Simp1e";
   };
 
   services.displayManager.defaultSession = "hyprland";
@@ -24,5 +27,6 @@
   environment.systemPackages = with pkgs; [
     ghostty
     firefox
+    simp1e-cursors
   ];
 }

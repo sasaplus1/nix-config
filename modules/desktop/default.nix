@@ -27,6 +27,7 @@
   ];
 
   environment.systemPackages = with pkgs; [
+    conky
     ghostty
     firefox
     simp1e-cursors

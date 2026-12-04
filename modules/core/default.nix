@@ -41,6 +41,8 @@
 
   services.openssh.enable = true;
 
+  services.envfs.enable = true;
+
   # NTP は services.timesyncd が既定で有効
   time.timeZone = "Asia/Tokyo";
 

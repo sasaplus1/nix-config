@@ -45,6 +45,7 @@ in
 
   environment.systemPackages = with pkgs; [
     (catppuccin-sddm.override sddmTheme)
+    bitwarden-desktop
     conky
     ghostty
     firefox

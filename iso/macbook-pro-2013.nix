@@ -4,7 +4,7 @@
 {
   imports = [
     (modulesPath
-      + "/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix")
+      + "/installer/cd-dvd/installation-cd-minimal.nix")
   ];
 
   nixpkgs.config = {

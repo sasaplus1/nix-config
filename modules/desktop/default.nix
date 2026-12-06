@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 let
   sddmTheme = {
@@ -13,7 +13,6 @@ in
   ];
 
   # SDDM は wayland.enable を立てないと X11 で起動しようとする
-  # plasma6 モジュールが立てていたので、外した後は自分で指定する
   services.displayManager.sddm = {
     enable = true;
     wayland.enable = true;
@@ -23,21 +22,9 @@ in
     settings.Theme.CursorTheme = "Simp1e";
   };
 
-  services.displayManager.defaultSession = "sway";
+  services.desktopManager.plasma6.enable = true;
 
-  programs.sway = {
-    enable = true;
-    package = pkgs.swayfx;
-  };
-
-  # Sway は services.xserver.xkb を読まない
-  # 既定の /etc/sway/config が config.d を include するので、そこへホストの値を流す
-  environment.etc."sway/config.d/keyboard.conf".text = with config.services.xserver.xkb; ''
-    input type:keyboard {
-      xkb_layout ${layout}
-      xkb_model ${model}
-    }
-  '';
+  services.displayManager.defaultSession = "plasma";
 
   fonts.packages = with pkgs; [
     meslo-lg
@@ -50,6 +37,5 @@ in
     ghostty
     firefox
     simp1e-cursors
-    waybar
   ];
 }

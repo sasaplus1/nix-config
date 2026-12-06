@@ -1,4 +1,4 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   imports = [
@@ -32,6 +32,19 @@
 
   # 内蔵キーボードは Apple の JIS 配列
   services.xserver.xkb.model = "apple";
+
+  # libinput は内蔵トラックパッド (bcm5974) に限り natural scroll を既定で有効にする
+  # KWin はデバイスを 10 進の vendor/product ID で区別する (05ac:025b)
+  environment.systemPackages = [
+    (pkgs.writeShellApplication {
+      name = "plasma-defaults-macbook";
+      runtimeInputs = [ pkgs.kdePackages.kconfig ];
+      text = ''
+        kwriteconfig6 --file kcminputrc --group Libinput --group 1452 --group 603 --group bcm5974 \
+          --key NaturalScroll --type bool false
+      '';
+    })
+  ];
 
   networking.hostName = "macbook-pro-2013";
 

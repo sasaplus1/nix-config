@@ -54,6 +54,7 @@
   environment.systemPackages = with pkgs; [
     git
     curl
+    gnumake
   ];
 
   programs.vim = {

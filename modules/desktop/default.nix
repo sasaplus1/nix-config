@@ -23,10 +23,10 @@
         kconfig
         plasma-workspace
       ];
-      # Plasma は LANG ではなく kdeglobals の LANGUAGE を見る
+      # Plasma のログイン処理は plasma-localerc の LANGUAGE を読む
       text = ''
         plasma-apply-lookandfeel --apply org.kde.breezedark.desktop
-        kwriteconfig6 --file kdeglobals --group Translations --key LANGUAGE ja
+        kwriteconfig6 --file plasma-localerc --group Translations --key LANGUAGE ja
       '';
     })
     bitwarden-desktop
